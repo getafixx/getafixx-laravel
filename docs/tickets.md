@@ -38,7 +38,7 @@ films/TV first, then music, then blog.
 | Ticket | What | Estimate | Status |
 |---|---|---|---|
 | GFX-011 | Posts + categories as in Not That Spicy (title, slug, excerpt, cover image, body, published_at, draft/published), rich editor in Filament, old slugs redirect | 3 h | Done 2027-01-01: Post + PostCategory + PostSlugRedirect (301 on rename, 410 on delete); Blog in the admin: rich editor with images, cover, category (create inline), tags, draft/published/scheduled, SEO fields; body sanitised on output |
-| GFX-012 | Public /blog list and post pages, RSS feed of posts, OpenGraph tags | 2 h | Todo |
+| GFX-012 | Public /blog list and post pages, RSS feed of posts, OpenGraph tags | 2 h | Done 2027-01-01: /blog (paginated), /blog/category/{slug}, /blog/tag/{tag}, /blog/{slug} (owner sees drafts as Preview, noindex), 301/410 for old addresses, /blog/feed RSS, OpenGraph + canonical; homepage latest 3 posts; /sitemap.xml + robots.txt |
 
 ## Part 5: live
 

@@ -41,4 +41,15 @@ class SoundcloudWebhookTest extends TestCase
         $this->postJson('/webhooks/soundcloud-track', $this->payload)->assertUnauthorized();
         $this->assertSame(0, Track::count());
     }
+
+    public function test_a_retried_post_does_not_add_the_track_twice(): void
+    {
+        config(['services.soundcloud_webhook.secret' => 'test-secret']);
+
+        $this->postJson('/webhooks/soundcloud-track', $this->payload, ['X-Webhook-Secret' => 'test-secret'])->assertCreated();
+        $this->postJson('/webhooks/soundcloud-track', $this->payload, ['X-Webhook-Secret' => 'test-secret'])->assertOk();
+
+        $this->assertSame(1, Track::count());
+        $this->assertSame(Track::SOURCE_LIKE, Track::first()->source);
+    }
 }

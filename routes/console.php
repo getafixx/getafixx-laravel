@@ -10,3 +10,4 @@ Artisan::command('inspire', function () {
 
 Schedule::command('titles:refresh')->weekly();
 Schedule::command('trakt:sync')->hourly()->withoutOverlapping();
+Schedule::command('soundcloud:import-uploads')->hourly()->withoutOverlapping();

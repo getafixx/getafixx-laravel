@@ -32,6 +32,11 @@ return [
         ],
     ],
 
+    'soundcloud' => [
+        // The owner's uploads feed (GFX-009): https://feeds.soundcloud.com/users/soundcloud:users:<id>/sounds.rss
+        'rss_url' => env('SOUNDCLOUD_RSS_URL'),
+    ],
+
     'soundcloud_webhook' => [
         // Shared secret checked against the X-Webhook-Secret header sent
         // by the Zapier "Webhooks by Zapier" POST action.

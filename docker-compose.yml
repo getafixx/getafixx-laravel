@@ -31,8 +31,9 @@ services:
     scheduler:
         image: sail-8.4/getafixx
         command: ['php', '/var/www/html/artisan', 'schedule:work']
-        user: sail
+        # Sail's start script runs as root and hands the command to the sail user (WWWUSER)
         environment:
+            WWWUSER: '${WWWUSER}'
             LARAVEL_SAIL: 1
         volumes:
             - '.:/var/www/html'

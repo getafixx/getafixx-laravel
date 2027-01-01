@@ -1,0 +1,45 @@
+# Sail for getafixx.com. The site is https://getafixx.test through the shared proxy in ~/code/dev-proxy;
+# straight to the app: http://localhost:8092. Start with ./vendor/bin/sail up -d, stop with ./vendor/bin/sail down.
+# Other projects (Not That Spicy, Fixxtime, Madman or Genius) run at the same time on their own ports.
+services:
+    laravel.test:
+        build:
+            context: ./vendor/laravel/sail/runtimes/8.4
+            dockerfile: Dockerfile
+            args:
+                WWWGROUP: '${WWWGROUP}'
+        # Its own image name, so building it never replaces another project's sail-8.4/app image
+        image: sail-8.4/getafixx
+        extra_hosts:
+            - 'host.docker.internal:host-gateway'
+        ports:
+            - '${APP_PORT:-8092}:80'
+            - '${VITE_PORT:-5192}:${VITE_PORT:-5192}'
+        environment:
+            WWWUSER: '${WWWUSER}'
+            LARAVEL_SAIL: 1
+            VITE_PORT: '${VITE_PORT:-5192}'
+            # artisan serve with one worker stalls Filament/Livewire when a page makes parallel requests
+            PHP_CLI_SERVER_WORKERS: 8
+            XDEBUG_MODE: '${SAIL_XDEBUG_MODE:-off}'
+            XDEBUG_CONFIG: '${SAIL_XDEBUG_CONFIG:-client_host=host.docker.internal}'
+        volumes:
+            - '.:/var/www/html'
+        networks:
+            - sail
+    # Runs the hourly Trakt and SoundCloud imports and the weekly TMDB refresh while Sail is up
+    scheduler:
+        image: sail-8.4/getafixx
+        command: ['php', '/var/www/html/artisan', 'schedule:work']
+        user: sail
+        environment:
+            LARAVEL_SAIL: 1
+        volumes:
+            - '.:/var/www/html'
+        networks:
+            - sail
+        depends_on:
+            - laravel.test
+networks:
+    sail:
+        driver: bridge

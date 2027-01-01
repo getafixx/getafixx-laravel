@@ -200,3 +200,12 @@
   .filters a[aria-current="true"] { color: var(--amber); }
   .pagination { margin: 24px 0 48px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
   .pagination nav { display: flex; gap: 12px; }
+.mono { font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
+.title-page { position: relative; }
+.backdrop { position: absolute; inset: 0 0 auto 0; height: 360px; background-size: cover; background-position: center top; opacity: .18; mask-image: linear-gradient(to bottom, #000 40%, transparent); -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent); z-index: 0; }
+.title-head { position: relative; z-index: 1; display: grid; grid-template-columns: 220px 1fr; gap: 32px; padding-top: 48px; align-items: end; }
+.title-head .page-title { margin-top: 4px; }
+.title-poster { width: 100%; border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,.5); }
+.badge { display: inline-block; border: 1px solid var(--amber); color: var(--amber); border-radius: 999px; padding: 2px 10px; margin-right: 8px; font-size: 12px; }
+@media (max-width: 640px) { .title-head { grid-template-columns: 1fr; } .title-poster { max-width: 200px; } }
+.footer-credit { font-size: 11px; }

@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\TitleType;
+use App\Enums\WatchStatus;
+use App\Models\Title;
 use App\Models\Track;
 
 class HomeController extends Controller
@@ -21,6 +24,23 @@ class HomeController extends Controller
     /** @return list<array{view: string, data: array<string, mixed>}> */
     private function sections(): array
     {
-        return [];
+        $sections = [];
+        $watching = Title::query()->public()->withStatus(WatchStatus::Watching)->latest('updated_at')->limit(6)->get();
+        $films = Title::query()->public()->where('type', TitleType::Film)->favourites()->limit(5)->get();
+        $series = Title::query()->public()->where('type', TitleType::Series)->favourites()->limit(5)->get();
+
+        if ($watching->isNotEmpty()) {
+            $sections[] = ['view' => 'home.titles', 'data' => ['heading' => 'Watching now', 'titles' => $watching, 'ranked' => false, 'more' => null]];
+        }
+
+        if ($films->isNotEmpty()) {
+            $sections[] = ['view' => 'home.titles', 'data' => ['heading' => 'Top films', 'titles' => $films, 'ranked' => true, 'more' => ['films.index', 'All films']]];
+        }
+
+        if ($series->isNotEmpty()) {
+            $sections[] = ['view' => 'home.titles', 'data' => ['heading' => 'Top series', 'titles' => $series, 'ranked' => true, 'more' => ['tv.index', 'All TV']]];
+        }
+
+        return $sections;
     }
 }

@@ -12,8 +12,8 @@ films/TV first, then music, then blog.
 
 | Ticket | What | Estimate | Status |
 |---|---|---|---|
-| GFX-001 | Setup: Filament 4 panel at /admin, one owner login (no sign-up), getafixx colours (#333333 / #F9A617), tests folder (Pest/PHPUnit), Pint + format-code.sh, commit composer.lock | 2 h | Doing. 2027-01-01: started on `feature/GFX-001-filament-setup` |
-| GFX-002 | Public layout: header/nav (Films, TV, Music, Blog), footer, homepage shows a bit of everything (top 5 films, top 5 series, watching now, latest tracks, latest posts) | 2 h | Todo |
+| GFX-001 | Setup: Filament 4 panel at /admin, one owner login (no sign-up), getafixx colours (#333333 / #F9A617), tests folder (Pest/PHPUnit), Pint + format-code.sh, commit composer.lock | 2 h | Done (PR #1), 2027-01-01 |
+| GFX-002 | Public layout: header/nav (Films, TV, Music, Blog), footer, homepage shows a bit of everything (top 5 films, top 5 series, watching now, latest tracks, latest posts) | 2 h | Done 2027-01-01: shared layout (x-site-layout), public/css/site.css, nav shows each section once its route exists, homepage sections added per ticket |
 
 ## Part 2: films and TV
 

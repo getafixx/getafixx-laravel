@@ -44,4 +44,4 @@ films/TV first, then music, then blog.
 
 | Ticket | What | Estimate | Status |
 |---|---|---|---|
-| GFX-013 | Put it live on the Linode server (like Fixxtime FT-007): nginx, HTTPS, deploy script, nightly DB backup to Drive, scheduler cron for Trakt/RSS | 2–3 h | Todo. Each server change needs the owner's OK |
+| GFX-013 | Put it live on the Linode server (like Fixxtime FT-007): nginx, HTTPS, deploy script, nightly DB backup to Drive, scheduler cron for Trakt/RSS | 2–3 h | Prepared 2027-01-01 (docs/deploy.md), nothing run on the server: getafixx.com today is a static placeholder on nts-server; site CSS now built with Vite so ops/deploy/deploy fits; steps 1-4, 6, 7, 9 need the owner (targets.conf line, add-site.sh, shared/.env, deploy key, first login, trakt:connect, Zapier URL) |

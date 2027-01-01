@@ -1,13 +1,14 @@
 # getafixx.com
 
-The tracklist homepage for getafixx, plus a webhook endpoint that the
-SoundCloud-to-Instagram Zapier automation posts to.
+The owner's personal site: favourite films and series and what is on now (TMDB + Trakt), SoundCloud music
+(likes via Zapier, own mixes via RSS) and a blog. Laravel 12 + SQLite, Filament 4 admin at `/admin`.
+Plan and status: `docs/tickets.md`. Going live: `docs/deploy.md`.
 
-## How it fits together
+## SoundCloud likes webhook (Zapier)
 
 1. Zapier trigger: **SoundCloud → New Track I Like**
 2. Zapier action 1: **Instagram for Business → Create Photo Post** (posts the track artwork + caption to Instagram)
-3. Zapier action 2: **Webhooks by Zapier → POST** to `https://your-domain.test/webhooks/soundcloud-track`
+3. Zapier action 2: **Webhooks by Zapier → POST** to `https://getafixx.com/webhooks/soundcloud-track`
    - Header: `X-Webhook-Secret: <same value as SOUNDCLOUD_WEBHOOK_SECRET in .env>`
    - JSON body:
      ```json
@@ -17,65 +18,44 @@ SoundCloud-to-Instagram Zapier automation posts to.
        "track_url": "{{permalink_url}}"
      }
      ```
-4. That saves a `Track` row, which shows up on `/` (the homepage) automatically — nothing to redeploy or re-run.
+4. That saves a `Track` row, which shows up on `/` and `/music` automatically — nothing to redeploy or re-run.
 
 ## Local setup
 
 ```bash
 composer install
+npm install && npm run build
 cp .env.example .env
 php artisan key:generate
-
-# SQLite needs no server setup:
 touch database/database.sqlite
-
 php artisan migrate
-
-# Optional: seed a few fake tracks so the homepage isn't empty while you work on it
-php artisan db:seed
-
+php artisan storage:link
+php artisan getafixx:user you@example.com      # the one admin login
 php artisan serve
 ```
 
-Visit http://localhost:8000 — you should see the tracklist (seeded fake
-tracks if you ran `db:seed`, otherwise the real ones once the webhook has
-been called at least once).
+Site: http://localhost:8000, admin: http://localhost:8000/admin.
 
-If any config file is missing something Laravel expects, regenerate the
-framework's current defaults with:
+Tests: `php artisan test` (no test reaches TMDB, Trakt or SoundCloud). Before every commit: `./format-code.sh`.
 
-```bash
-php artisan config:publish --all
-```
+## Keys and commands
 
-## Brand colors
+| What | .env | Command |
+|---|---|---|
+| Film/TV details and posters | `TMDB_API_KEY` (themoviedb.org/settings/api; v3 key or v4 token) | `titles:refresh` (weekly) |
+| Trakt watch history | `TRAKT_CLIENT_ID`, `TRAKT_CLIENT_SECRET` (trakt.tv/oauth/applications) | `trakt:connect` once, `trakt:sync` (hourly) |
+| Own SoundCloud mixes | `SOUNDCLOUD_RSS_URL` | `soundcloud:import-uploads` (hourly) |
+| SoundCloud likes | `SOUNDCLOUD_WEBHOOK_SECRET` | Zapier posts to `/webhooks/soundcloud-track` |
+| Letterboxd history | | `letterboxd:import <export.zip>` |
 
-The color tokens live at the top of `resources/views/tracks/index.blade.php`
-in the `:root` block — swap the hex values there for the real getafixx.com
-palette whenever you have them:
+The scheduled commands need `php artisan schedule:run` every minute (cron on the server).
 
-```css
---ink: #333333;
---ink-raised: #404040;
---paper: #f2f2f0;
---paper-dim: #a3a3a3;
---amber: #f9a617;
---rust: #c17e10;
---hairline: #4a4a4a;
-```
+## Brand colours
 
-## Deploying
-
-Any standard Laravel host works (Forge, Vapor, a plain VPS with nginx +
-PHP-FPM, etc.). Point `getafixx.com`'s DNS at wherever you deploy, set the
-same `.env` values (a real `DB_CONNECTION` if you move off SQLite, and
-`SOUNDCLOUD_WEBHOOK_SECRET`), run migrations, and update the Zapier webhook
-URL to the live domain.
+Site colours are the `:root` tokens at the top of `resources/css/site.css` (#333333 background, #F9A617 orange);
+the admin uses the same orange (`app/Providers/Filament/AdminPanelProvider.php`).
 
 ## Security note
 
-This repo was scaffolded and pushed by Claude using a GitHub personal
-access token pasted directly into a chat session. That token is now
-visible in the chat transcript — **revoke or rotate it** (Settings →
-Developer settings → Fine-grained tokens) once you've confirmed the push
-looks good, rather than leaving it live.
+This repo was first scaffolded and pushed with a GitHub personal access token pasted into a chat session.
+If that token has not been revoked yet, revoke it (GitHub → Settings → Developer settings → Fine-grained tokens).

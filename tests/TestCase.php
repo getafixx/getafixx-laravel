@@ -13,5 +13,8 @@ abstract class TestCase extends BaseTestCase
 
         // No test may reach TMDB, Trakt or SoundCloud for real.
         Http::preventStrayRequests();
+
+        // Pages render without a Vite build in tests.
+        $this->withoutVite();
     }
 }

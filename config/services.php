@@ -38,4 +38,11 @@ return [
         'secret' => env('SOUNDCLOUD_WEBHOOK_SECRET'),
     ],
 
+    'tmdb' => [
+        // A TMDB API key (v3, short) or read access token (v4, starts with "eyJ"): themoviedb.org → Settings → API.
+        'key' => env('TMDB_API_KEY'),
+        'base_url' => 'https://api.themoviedb.org/3',
+        'image_base_url' => 'https://image.tmdb.org/t/p',
+    ],
+
 ];

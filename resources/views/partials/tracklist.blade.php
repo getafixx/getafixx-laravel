@@ -9,7 +9,7 @@
           <img class="track-art" src="{{ $track->artwork_url }}" alt="" loading="lazy">
           <span class="track-info">
             <span class="track-title">{{ $track->title }}</span>
-            <span class="track-date">{{ optional($track->posted_at)->format('M j, Y') }}</span>
+            <span class="track-date">{{ optional($track->posted_at)->format('M j, Y') }}@if ($track->isUpload()) &middot; my mix @endif @if ($track->duration()) &middot; {{ $track->duration() }} @endif</span>
           </span>
         </a>
       </li>

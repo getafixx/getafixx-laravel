@@ -31,7 +31,7 @@ films/TV first, then music, then blog.
 | Ticket | What | Estimate | Status |
 |---|---|---|---|
 | GFX-009 | Tracks get a source (like / upload) and SoundCloud URL is unique; Zapier likes webhook keeps working; hourly RSS import of the owner's own uploads (feed URL in .env) | 2 h | Done 2027-01-01: tracks get source like/upload, soundcloud_id, description (tracklist), duration, hidden, pinned; soundcloud:import-uploads hourly from SOUNDCLOUD_RSS_URL (users:26000); webhook retries update instead of duplicating |
-| GFX-010 | Admin for tracks (hide, pin, edit); public /music with SoundCloud embeds, filter likes / my uploads | 2 h | Todo |
+| GFX-010 | Admin for tracks (hide, pin, edit); public /music with SoundCloud embeds, filter likes / my uploads | 2 h | Done 2027-01-01: Music in the admin (pin, hide, edit, add by hand, filter); /music with SoundCloud players for the latest 3 mixes + tracklists, all tracks filterable My mixes / Liked; pinned first, hidden left out (homepage too) |
 
 ## Part 4: blog
 

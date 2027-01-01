@@ -1,15 +1,29 @@
 # getafixx.com
 
-The owner's personal site: favourite films and series and what is on now (TMDB + Trakt), SoundCloud music
-(likes via Zapier, own mixes via RSS) and a blog. Laravel 12 + SQLite, Filament 4 admin at `/admin`.
-Plan and status: `docs/tickets.md`. Going live: `docs/deploy.md`.
+My own corner of the web: the films and series I love, what I'm watching at the moment, my mixes and the
+tracks I like on SoundCloud, and the odd blog post. Think Letterboxd and Serializd rolled into one, plus music
+and writing, all on my own site.
 
-## SoundCloud likes webhook (Zapier)
+It's Laravel 12 with SQLite, and I run it from a Filament admin at `/admin`. The plan and where each bit stands
+are in `docs/tickets.md`, and how it goes live is in `docs/deploy.md`.
 
-1. Zapier trigger: **SoundCloud → New Track I Like**
-2. Zapier action 1: **Instagram for Business → Create Photo Post** (posts the track artwork + caption to Instagram)
-3. Zapier action 2: **Webhooks by Zapier → POST** to `https://getafixx.com/webhooks/soundcloud-track`
-   - Header: `X-Webhook-Secret: <same value as SOUNDCLOUD_WEBHOOK_SECRET in .env>`
+## What's on the site
+
+- **Films and TV** – my top films and top series in my own order, what I'm watching now, what I've watched
+  lately, with my ratings and a few words on each. Details and posters come from TMDB, and Trakt keeps
+  "watching now" up to date without me touching it.
+- **Music** – my own mixes straight from my SoundCloud feed, with the full tracklists, plus every track I like
+  on SoundCloud.
+- **Blog** – posts with a cover picture, categories and tags, plus an RSS feed.
+
+## Tracks I like on SoundCloud (Zapier)
+
+Every track I like on SoundCloud goes to Instagram and to the site, through one Zap:
+
+1. Trigger: **SoundCloud → New Track I Like**
+2. Action 1: **Instagram for Business → Create Photo Post** (artwork and caption)
+3. Action 2: **Webhooks by Zapier → POST** to `https://getafixx.com/webhooks/soundcloud-track`
+   - Header: `X-Webhook-Secret: <the SOUNDCLOUD_WEBHOOK_SECRET from .env>`
    - JSON body:
      ```json
      {
@@ -18,9 +32,10 @@ Plan and status: `docs/tickets.md`. Going live: `docs/deploy.md`.
        "track_url": "{{permalink_url}}"
      }
      ```
-4. That saves a `Track` row, which shows up on `/` and `/music` automatically — nothing to redeploy or re-run.
 
-## Local setup
+The track then turns up on the homepage and on `/music` by itself.
+
+## Running it locally
 
 ```bash
 composer install
@@ -30,32 +45,28 @@ php artisan key:generate
 touch database/database.sqlite
 php artisan migrate
 php artisan storage:link
-php artisan getafixx:user you@example.com      # the one admin login
+php artisan getafixx:user you@example.com      # my admin login (there's only one)
 php artisan serve
 ```
 
-Site: http://localhost:8000, admin: http://localhost:8000/admin.
+The site is then at http://localhost:8000 and the admin at http://localhost:8000/admin.
 
-Tests: `php artisan test` (no test reaches TMDB, Trakt or SoundCloud). Before every commit: `./format-code.sh`.
+Tests: `php artisan test` (none of them call TMDB, Trakt or SoundCloud for real). I run `./format-code.sh`
+before every commit.
 
 ## Keys and commands
 
-| What | .env | Command |
+| What | In .env | Command |
 |---|---|---|
-| Film/TV details and posters | `TMDB_API_KEY` (themoviedb.org/settings/api; v3 key or v4 token) | `titles:refresh` (weekly) |
-| Trakt watch history | `TRAKT_CLIENT_ID`, `TRAKT_CLIENT_SECRET` (trakt.tv/oauth/applications) | `trakt:connect` once, `trakt:sync` (hourly) |
-| Own SoundCloud mixes | `SOUNDCLOUD_RSS_URL` | `soundcloud:import-uploads` (hourly) |
-| SoundCloud likes | `SOUNDCLOUD_WEBHOOK_SECRET` | Zapier posts to `/webhooks/soundcloud-track` |
-| Letterboxd history | | `letterboxd:import <export.zip>` |
+| Film and TV details, posters | `TMDB_API_KEY` (themoviedb.org/settings/api, key or read access token) | `titles:refresh` (weekly) |
+| What I've watched on Trakt | `TRAKT_CLIENT_ID`, `TRAKT_CLIENT_SECRET` (trakt.tv/oauth/applications) | `trakt:connect` once, then `trakt:sync` (hourly) |
+| My own mixes | `SOUNDCLOUD_RSS_URL` | `soundcloud:import-uploads` (hourly) |
+| Tracks I like | `SOUNDCLOUD_WEBHOOK_SECRET` | Zapier posts to `/webhooks/soundcloud-track` |
+| My Letterboxd history | | `letterboxd:import <export.zip>` |
 
-The scheduled commands need `php artisan schedule:run` every minute (cron on the server).
+The hourly and weekly jobs need `php artisan schedule:run` every minute in cron on the server.
 
-## Brand colours
+## Colours
 
-Site colours are the `:root` tokens at the top of `resources/css/site.css` (#333333 background, #F9A617 orange);
-the admin uses the same orange (`app/Providers/Filament/AdminPanelProvider.php`).
-
-## Security note
-
-This repo was first scaffolded and pushed with a GitHub personal access token pasted into a chat session.
-If that token has not been revoked yet, revoke it (GitHub → Settings → Developer settings → Fine-grained tokens).
+The site's colours are at the top of `resources/css/site.css`: #333333 for the background and my orange,
+#F9A617. The admin uses the same orange (`app/Providers/Filament/AdminPanelProvider.php`).

@@ -19,7 +19,10 @@ class SoundcloudTrackWebhookController extends Controller
         // A shared secret keeps this endpoint from being spammed by anyone
         // who finds the URL. Set WEBHOOK_SECRET in .env and configure the
         // same value as a header in the Zapier webhook action.
-        if ($request->header('X-Webhook-Secret') !== config('services.soundcloud_webhook.secret')) {
+        // With no secret configured, nothing gets in (otherwise a missing header would match a missing secret).
+        $secret = (string) config('services.soundcloud_webhook.secret');
+
+        if ($secret === '' || ! hash_equals($secret, (string) $request->header('X-Webhook-Secret'))) {
             abort(Response::HTTP_UNAUTHORIZED, 'Invalid webhook secret.');
         }
 

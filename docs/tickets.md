@@ -1,0 +1,47 @@
+# getafixx.com tickets
+
+getafixx.com is the owner's personal site: favourite films and TV series, what they are watching now,
+SoundCloud music, and a blog. Laravel 12 + SQLite, Filament 4 admin for the owner only (same setup as Fixxtime).
+Each ticket gets its own branch (`feature/GFX-nnn-short-text`) and a PR to `main`.
+
+Owner decisions 2027-01-01: film/TV details from TMDB, plus a Trakt sync so "watching now" updates itself;
+music shows SoundCloud likes (existing Zapier webhook) and the owner's own uploads (RSS); admin in Filament;
+films/TV first, then music, then blog.
+
+## Part 1: base
+
+| Ticket | What | Estimate | Status |
+|---|---|---|---|
+| GFX-001 | Setup: Filament 4 panel at /admin, one owner login (no sign-up), getafixx colours (#333333 / #F9A617), tests folder (Pest/PHPUnit), Pint + format-code.sh, commit composer.lock | 2 h | Doing. 2027-01-01: started on `feature/GFX-001-filament-setup` |
+| GFX-002 | Public layout: header/nav (Films, TV, Music, Blog), footer, homepage shows a bit of everything (top 5 films, top 5 series, watching now, latest tracks, latest posts) | 2 h | Todo |
+
+## Part 2: films and TV
+
+| Ticket | What | Estimate | Status |
+|---|---|---|---|
+| GFX-003 | `titles` table (type film/series, TMDB id, title, year, poster, backdrop, overview, genres, runtime/seasons) + TMDB client (API key in .env, cached, posters stored locally) | 3 h | Todo |
+| GFX-004 | Admin: search TMDB and add with one click; status (watching / watched / want to watch / dropped), my rating (half stars), short review, date watched; for series current season/episode | 3 h | Todo |
+| GFX-005 | Top favourites: separate ordered lists for films and series, drag to reorder in the admin | 2 h | Todo |
+| GFX-006 | Public pages: /films and /tv (top favourites, watching now, recently watched, all), one page per title with poster, review and rating | 3 h | Todo |
+| GFX-007 | Trakt sync: connect the owner's Trakt account (OAuth), hourly import of watch history and "watching now" into `titles`, matched by TMDB id; manual edits win | 3–4 h | Todo. Needs a Trakt account and API app from the owner |
+| GFX-008 | Optional one-off import of a Letterboxd CSV export (films, ratings, reviews) | 1–2 h | Todo, if the owner has Letterboxd history |
+
+## Part 3: music
+
+| Ticket | What | Estimate | Status |
+|---|---|---|---|
+| GFX-009 | Tracks get a source (like / upload) and SoundCloud URL is unique; Zapier likes webhook keeps working; hourly RSS import of the owner's own uploads (feed URL in .env) | 2 h | Todo. Note: SoundCloud RSS only lists uploads, not likes |
+| GFX-010 | Admin for tracks (hide, pin, edit); public /music with SoundCloud embeds, filter likes / my uploads | 2 h | Todo |
+
+## Part 4: blog
+
+| Ticket | What | Estimate | Status |
+|---|---|---|---|
+| GFX-011 | Posts + categories as in Not That Spicy (title, slug, excerpt, cover image, body, published_at, draft/published), rich editor in Filament, old slugs redirect | 3 h | Todo |
+| GFX-012 | Public /blog list and post pages, RSS feed of posts, OpenGraph tags | 2 h | Todo |
+
+## Part 5: live
+
+| Ticket | What | Estimate | Status |
+|---|---|---|---|
+| GFX-013 | Put it live on the Linode server (like Fixxtime FT-007): nginx, HTTPS, deploy script, nightly DB backup to Drive, scheduler cron for Trakt/RSS | 2–3 h | Todo. Each server change needs the owner's OK |

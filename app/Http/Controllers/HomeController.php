@@ -17,7 +17,7 @@ class HomeController extends Controller
     {
         return view('home.index', [
             'sections' => $this->sections(),
-            'tracks' => Track::query()->orderByDesc('posted_at')->orderByDesc('id')->limit(10)->get(),
+            'tracks' => Track::query()->visible()->latestFirst()->limit(10)->get(),
         ]);
     }
 

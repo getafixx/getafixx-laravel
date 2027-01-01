@@ -33,11 +33,14 @@ class SoundcloudTrackWebhookController extends Controller
             'posted_at' => ['nullable', 'date'],
         ]);
 
-        $track = Track::create([
+        // Zapier may retry; the same track URL updates the existing like instead of adding it twice.
+        $track = Track::where('source', Track::SOURCE_LIKE)->where('track_url', $validated['track_url'])->first() ?? new Track;
+        $track->fill([
             ...$validated,
-            'posted_at' => $validated['posted_at'] ?? now(),
-        ]);
+            'source' => Track::SOURCE_LIKE,
+            'posted_at' => $validated['posted_at'] ?? $track->posted_at ?? now(),
+        ])->save();
 
-        return response()->json(['id' => $track->id], Response::HTTP_CREATED);
+        return response()->json(['id' => $track->id], $track->wasRecentlyCreated ? Response::HTTP_CREATED : Response::HTTP_OK);
     }
 }

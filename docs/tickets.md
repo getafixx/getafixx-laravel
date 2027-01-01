@@ -19,7 +19,7 @@ films/TV first, then music, then blog.
 
 | Ticket | What | Estimate | Status |
 |---|---|---|---|
-| GFX-003 | `titles` table (type film/series, TMDB id, title, year, poster, backdrop, overview, genres, runtime/seasons) + TMDB client (API key in .env, cached, posters stored locally) | 3 h | Todo |
+| GFX-003 | `titles` table (type film/series, TMDB id, title, year, poster, backdrop, overview, genres, runtime/seasons) + TMDB client (API key in .env, cached, posters stored locally) | 3 h | Done 2027-01-01: Title model + TitleType enum, App\\Services\\Tmdb (v3 key or v4 token), TitleImporter keeps posters on the public disk, weekly titles:refresh |
 | GFX-004 | Admin: search TMDB and add with one click; status (watching / watched / want to watch / dropped), my rating (half stars), short review, date watched; for series current season/episode | 3 h | Todo |
 | GFX-005 | Top favourites: separate ordered lists for films and series, drag to reorder in the admin | 2 h | Todo |
 | GFX-006 | Public pages: /films and /tv (top favourites, watching now, recently watched, all), one page per title with poster, review and rating | 3 h | Todo |

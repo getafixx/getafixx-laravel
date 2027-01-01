@@ -215,3 +215,9 @@
 .tracklist-details summary { cursor: pointer; color: var(--amber); }
 .tracklist-details pre { white-space: pre-wrap; margin: 8px 0 0; line-height: 1.6; }
 .track-art[src=""], .track-art:not([src]) { visibility: hidden; }
+.post { max-width: 720px; margin: 0 auto; }
+.post-cover { width: 100%; border-radius: 6px; margin: 16px 0 28px; }
+.prose h2, .prose h3 { margin-top: 1.8em; }
+.prose blockquote { border-left: 3px solid var(--amber); margin: 1.5em 0; padding-left: 1em; color: var(--paper-dim); }
+.prose pre, .prose code { font-family: 'IBM Plex Mono', monospace; font-size: 14px; background: var(--ink-raised); }
+.prose pre { padding: 12px; overflow-x: auto; }

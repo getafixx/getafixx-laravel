@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\TitleType;
 use App\Enums\WatchStatus;
+use App\Models\Post;
 use App\Models\Title;
 use App\Models\Track;
 
@@ -39,6 +40,12 @@ class HomeController extends Controller
 
         if ($series->isNotEmpty()) {
             $sections[] = ['view' => 'home.titles', 'data' => ['heading' => 'Top series', 'titles' => $series, 'ranked' => true, 'more' => ['tv.index', 'All TV']]];
+        }
+
+        $posts = Post::live()->latest('published_at')->limit(3)->get();
+
+        if ($posts->isNotEmpty()) {
+            $sections[] = ['view' => 'home.posts', 'data' => ['posts' => $posts]];
         }
 
         return $sections;

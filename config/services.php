@@ -45,4 +45,11 @@ return [
         'image_base_url' => 'https://image.tmdb.org/t/p',
     ],
 
+    'trakt' => [
+        // A Trakt API app: trakt.tv → Settings → Your API Apps (redirect URI urn:ietf:wg:oauth:2.0:oob).
+        'client_id' => env('TRAKT_CLIENT_ID'),
+        'client_secret' => env('TRAKT_CLIENT_SECRET'),
+        'base_url' => 'https://api.trakt.tv',
+    ],
+
 ];
